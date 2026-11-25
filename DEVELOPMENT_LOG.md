@@ -12,6 +12,24 @@ When adding an entry, capture enough context that a future maintainer or agent c
 - how the result was verified; and
 - which commits, branches, or tags make the work easy to revisit.
 
+## 2026-11-25 - Mirror holder: phone clip
+
+- Measurements without a ruler: a mirror photo of the phone (in its case) next to a bank card
+  (85.6 mm wide, about 11.8 px/mm; phone length came out 166.8 mm, consistent). Main lens (the
+  top-left one, confirmed by the owner) centre: about 17.5 mm from the top edge and 17.5 mm from
+  the side edge, on the case. Camera island: about 5.7 mm / 5.1 mm from those edges, 46 x 37 mm.
+  The two large lenses are 21.6 mm apart. Accuracy about +-1.5 mm.
+- First attempt (rejected): a frame around the holder's base with hooks hanging from it. The
+  holder's base reaches past the top edge and 17.5 mm past the side edge, so the hooks ended up
+  inside the frame opening, barely attached, and the side hook collided with the base.
+- New `clip`: a plate as thick as the case's camera island is tall, lying on the case back with a
+  cut-out the island fits into (locates the clip), plus hooks over the top and side edges that
+  stop short of the rounded corner. Its top is level with the island, so the holder sits exactly
+  where the ray-trace assumes and is glued onto the plate. `clip_test` adds a thin bridge with
+  the lens hole to check fit and centring in the preview. Both print plate-down, no supports.
+- `island_h` (2.0) and `phone_thick` (10.0) are estimates still to be confirmed. All parts export
+  as single manifold solids; `verify_profile.py` custom3/55 still CLEAN.
+
 ## 2026-11-25 - Mirror holder: first OpenSCAD render, STL fixed
 
 - First render with the portable OpenSCAD 2021.01 at `D:\OpenSCAD` (machine-specific; not in the

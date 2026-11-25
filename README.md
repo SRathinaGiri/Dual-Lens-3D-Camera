@@ -229,6 +229,13 @@ For a wider stereo baseline (stronger 3D, or phones without a usable lens pair),
 contains a parametric OpenSCAD holder for a four-mirror side-by-side splitter on the main lens and
 `verify_profile.py`, which ray-traces the printed cross-section for clipping and mirror coverage.
 
+Parts (`part=` in `stereo_splitter.scad`): `body` and `cap` (the holder), `clip` (fits a phone in
+its case: a plate with a cut-out for the case's raised camera island, plus hooks over the top and
+side edges; glue the holder's base onto it) and `clip_test` (the clip with a lens hole, to check
+the fit and centring in the camera preview before printing the rest). The `[Phone clip]`
+settings default to a Redmi Note 12 Pro 5G in a case; the island height and the phone's thickness
+are estimates, so print `clip_test` first and adjust them.
+
 ## How to assess sync between left and right photos
 
 Method 1 (easiest):

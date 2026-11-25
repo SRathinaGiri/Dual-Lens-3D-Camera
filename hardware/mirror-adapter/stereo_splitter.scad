@@ -46,6 +46,29 @@ lens_ring_d = 0;            // optional socket for a raised lens ring (0 = off)
 lens_ring_h = 0.8;
 base_pad_w = 28;            // width (X) of the solid mounting pad under the lens, full length in Y
 
+/* [Phone clip] */
+// Main-lens centre to the phone's top edge, measured on the outside of the case (mm).
+// Redmi Note 12 Pro 5G in its case: 17.5 (measured from a photo, about +-1.5).
+lens_from_top = 17.5;
+// Main-lens centre to the nearest long side edge, on the outside of the case (mm).
+lens_from_side = 17.5;
+// Height of the raised camera island above the case back (mm). Estimate; check with the test print.
+island_h = 2.0;
+// Total phone thickness in the case, back surface to front edge of the case lip (mm). Estimate.
+phone_thick = 10.0;
+// Case corner radius; the hooks stop short of the rounded corner (mm).
+corner_r = 9;
+clip_wall = 2.0;            // hook wall thickness
+clip_lip = 2.5;             // how far each hook wraps onto the front of the phone
+clip_fit = 0.3;             // clearance between hooks and the case
+// Raised camera island on the case, measured from the photo (mm): distance from the top edge
+// and from the side edge to its near corner, and its size.
+island_from_top = 5.7;
+island_from_side = 5.1;
+island_len = 46;            // along the phone's long edge
+island_wid = 37;            // across the phone
+island_fit = 0.5;           // clearance around the island in the clip's cut-out
+
 $fn = 64;
 
 // ---------------------------------------------------------------------------
@@ -293,12 +316,81 @@ module glass3d() {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Phone clip (frame + two edge hooks). Same frame as the holder: lens at the origin, X along the
+// phone's long edge (baseline), z = 0 on top of the camera island where the holder's base sits.
+// The phone's top edge is at x = -lens_from_top, its side edge at y = -lens_from_side.
+// ---------------------------------------------------------------------------
+FOOT_X = abs(OUT_LOW_IN[0]) + 1;             // holder base half-length along X
+FOOT_Y = W / 2 + cap_t;                      // holder base half-width along Y (pad under both caps)
+PX = -lens_from_top;                         // phone top edge (x)
+PY = -lens_from_side;                        // phone side edge (y)
+FZ = -island_h - phone_thick;                // phone front (z)
+// Camera island on the case, relative to the lens (measured from the photo, +-1.5 mm).
+ISL_X0 = PX + island_from_top;  ISL_X1 = ISL_X0 + island_len;
+ISL_Y0 = PY + island_from_side; ISL_Y1 = ISL_Y0 + island_wid;
+// Clip plate: under the holder's base wherever the phone is, out to the hook walls.
+CL_X0 = PX - clip_fit - clip_wall;  CL_X1 = FOOT_X;
+CL_Y0 = PY - clip_fit - clip_wall;  CL_Y1 = FOOT_Y;
+if (ISL_X0 > -lens_hole_d / 2 || ISL_Y0 > -lens_hole_d / 2)
+    echo("WARNING: the camera island doesn't surround the lens; check island_from_top/side");
+
+// Plate as thick as the island is tall, lying on the case back, with a cut-out the island fits
+// into. Its top is level with the island, so the holder still sits where the ray-trace assumes,
+// and the island locates the clip. The holder's base is glued onto the plate.
+module clip_plate() {
+    difference() {
+        translate([CL_X0, CL_Y0, -island_h]) cube([CL_X1 - CL_X0, CL_Y1 - CL_Y0, island_h]);
+        translate([ISL_X0 - island_fit, ISL_Y0 - island_fit, -island_h - 1])
+            cube([island_len + 2 * island_fit, island_wid + 2 * island_fit, island_h + 2]);
+    }
+}
+
+// One hook along the top edge (wall just outside x = edge, running along y from y0 to y1, lip
+// under the front). The side hook reuses it mirrored onto the long side.
+module edge_hook(edge, y0, y1) {
+    x_in = edge - clip_fit;                  // inner face of the wall
+    z_lo = FZ - clip_fit - clip_wall;
+    translate([x_in - clip_wall, y0, z_lo]) cube([clip_wall, y1 - y0, -z_lo]);             // wall
+    translate([x_in - clip_wall, y0, z_lo]) cube([clip_wall + clip_fit + clip_lip, y1 - y0, clip_wall]); // lip
+}
+
+module clip() {
+    clip_plate();
+    // Hooks stop short of the rounded case corner.
+    edge_hook(PX, PY + corner_r, CL_Y1);
+    mirror([1, -1, 0]) edge_hook(PY, PX + corner_r, CL_X1);
+}
+
+// Test piece: the clip plus a thin bridge over the island with the lens hole, to check the fit
+// and that the hole is centred on the lens in the camera preview before printing the holder.
+module clip_test() {
+    clip();
+    difference() {
+        translate([CL_X0, -lens_hole_d / 2 - 3, 0]) cube([CL_X1 - CL_X0, lens_hole_d + 6, 0.8]);
+        translate([0, 0, -1]) cylinder(d = lens_hole_d, h = 3);
+    }
+}
+
+module phone_ghost() {
+    // The phone in its case (approximate), for the assembly view.
+    translate([PX, PY, -island_h - phone_thick]) cube([163, 76, phone_thick]);
+    translate([ISL_X0, ISL_Y0, -island_h]) cube([island_len, island_wid, island_h]);
+}
+
 if (part == "assembly") {
     color("dimgray") body();
     color("gray") cap();
     glass3d();
     // Phone camera glass reference
     %translate([0, 0, -0.5]) cylinder(d = 12, h = 0.5);
+    color("orange") clip();
+    %phone_ghost();
+} else if (part == "clip") {
+    // Print upside down: the frame's top face on the bed, hooks pointing up.
+    rotate([180, 0, 0]) translate([0, 0, -base_t]) clip();
+} else if (part == "clip_test") {
+    rotate([180, 0, 0]) translate([0, 0, -base_t]) clip_test();
 } else if (part == "body") {
     // Print orientation: fixed end cap flat on the bed, mirror seats vertical.
     rotate([90, 0, 0]) translate([0, W / 2 + cap_t, 0]) body();
