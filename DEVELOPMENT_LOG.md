@@ -12,6 +12,14 @@ When adding an entry, capture enough context that a future maintainer or agent c
 - how the result was verified; and
 - which commits, branches, or tags make the work easy to revisit.
 
+## 2026-12-29 - Release 0.79.0
+
+- Version 0.79.0 (versionCode 16): shooting orientation (issue #2), 2D fallback on one-camera phones
+  and Compatibility test step [2a].
+- `:app:assembleRelease :app:testAgentUnitTest :app:lintRelease` pass; `apksigner` confirms the
+  fork's release certificate (`b9661ab3…6df6d`). Released at the owner's request before the
+  orientation setting was checked on a device; the release notes say so.
+
 ## 2026-12-29 - Shooting orientation setting (issue #2)
 
 - Issue #2: on a phone whose lenses are side by side when held upright, portrait photos were saved

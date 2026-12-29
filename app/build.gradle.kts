@@ -21,8 +21,8 @@ android {
         applicationId = "com.example.duallens3dcamera"
         minSdk = 30
         targetSdk = 34
-        versionCode = 15
-        versionName = "0.78.0"
+        versionCode = 16
+        versionName = "0.79.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
