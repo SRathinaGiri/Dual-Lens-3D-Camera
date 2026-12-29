@@ -1298,6 +1298,9 @@ class StereoCameraController(
             wideIsLeftByDefault = false
             displayRotation = Surface.ROTATION_0
         }
+        // The "Shooting orientation" setting overrides that guess.
+        displayRotation = AppSettings.shootingRotation(context, displayRotation)
+        StereoSbs.setShootingRotation(displayRotation)
 
         logicalChars = cameraManager.getCameraCharacteristics(logicalRearId)
 

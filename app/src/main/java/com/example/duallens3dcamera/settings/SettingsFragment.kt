@@ -71,6 +71,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
         edge.entryValues = arrayOf("off", "fast", "hq")
         edge.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
 
+        findPreference<ListPreference>(AppSettings.KEY_SHOOTING_ORIENTATION)?.apply {
+            entries = arrayOf(
+                "Automatic (Pixel: portrait, others: landscape)",
+                "Landscape: phone held sideways",
+                "Portrait: phone held upright"
+            )
+            entryValues = arrayOf("auto", "landscape", "portrait")
+            summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+        }
+
         findPreference<ListPreference>(AppSettings.KEY_MAIN_FOCUS_MODE)?.apply {
             entries = arrayOf(
                 "Auto: keeps focusing on the subject",

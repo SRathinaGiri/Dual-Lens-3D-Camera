@@ -162,6 +162,8 @@ class SeparateCameraController(
     override fun start(params: StereoCameraController.StartParams): StereoCameraController.PreviewConfig {
         surfaceTexture = params.surfaceTexture
         torchOn = params.torchOn
+        displayRotation = AppSettings.shootingRotation(context, pair.assumedDisplayRotation)
+        StereoSbs.setShootingRotation(displayRotation)
         requestedRecordSize = params.video.requestedRecordSize
         requestedRecordFps = params.video.requestedRecordFps
         videoBitrateBps = params.video.videoBitrateBps

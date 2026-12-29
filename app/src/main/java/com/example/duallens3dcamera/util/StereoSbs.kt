@@ -46,6 +46,18 @@ object StereoSbs {
     private const val DEBUG_AFFINE_LOGS = true
 
     // prevents the 1x affine from being reused right after a zoom-mode flip
+    private var alignmentRotation: Int? = null
+
+    /** Remembered alignments are in rotated coordinates: drop them when the orientation changes. */
+    @Synchronized
+    fun setShootingRotation(rotation: Int) {
+        if (alignmentRotation != null && alignmentRotation != rotation) {
+            resetLastGoodAffine()
+            lastAlignment = null
+        }
+        alignmentRotation = rotation
+    }
+
     fun resetLastGoodAffine() {
         lastGoodAffine6 = null
     }

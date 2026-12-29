@@ -125,7 +125,8 @@ class LivePreview3d(
     private fun affineForPreview(wW: Int, wH: Int, uW: Int, uH: Int): Mat {
         val al = StereoSbs.lastAlignment
         val m = Mat(2, 3, CvType.CV_64F)
-        if (al != null && al.wideW > 0 && al.ultraW > 0) {
+        // A photo still being processed may store an alignment from the other orientation.
+        if (al != null && al.wideW > 0 && al.ultraW > 0 && (al.wideW > al.wideH) == (wW > wH)) {
             val rW = wW.toDouble() / al.wideW
             val rU = uW.toDouble() / al.ultraW
             val k = rW / rU

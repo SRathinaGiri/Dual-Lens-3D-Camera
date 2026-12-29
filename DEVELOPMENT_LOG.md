@@ -12,6 +12,19 @@ When adding an entry, capture enough context that a future maintainer or agent c
 - how the result was verified; and
 - which commits, branches, or tags make the work easy to revisit.
 
+## 2026-12-29 - Shooting orientation setting (issue #2)
+
+- Issue #2: on a phone whose lenses are side by side when held upright, portrait photos were saved
+  as landscape with the two halves one above the other. Cause: `assumedDisplayRotation` is fixed
+  (Pixels portrait, all others landscape) and ignores the real lens layout.
+- New "Shooting orientation" (auto / landscape / portrait). `AppSettings.shootingRotation` resolves
+  it for both camera controllers, so photos, live 3D preview and the video orientation hint agree.
+  "Auto" keeps the old device default, so no phone changes behavior by itself.
+- Remembered alignments are in rotated coordinates: `StereoSbs.setShootingRotation` clears them on a
+  change, and the live preview ignores one with the other aspect (a photo may still be processing).
+- Not changed: the default eye order. The reporter may also need "Swap left and right".
+- Verified by build, unit tests (`ShootingOrientationTest`) and lint. Device check still pending.
+
 ## 2026-11-25 - Mirror holder: phone clip
 
 - Measurements without a ruler: a mirror photo of the phone (in its case) next to a bank card

@@ -96,6 +96,14 @@ Tools row (icons with labels, above the PHOTO and RECORD buttons, which show a c
   keep the app open: leaving the app stops the time-lapse. The shortest interval is 5 s with 3D
   correction on (each photo takes about 2–4 s to process) and 2 s with it off.
 
+### Shooting orientation (Settings → 3D output → Shooting orientation)
+
+Hold the phone so its two lenses sit **side by side**, not one above the other. **Automatic**
+assumes portrait on Pixels and landscape on every other phone. If your phone's lenses are side by
+side when it is held upright, choose **Portrait**; otherwise the two pictures end up one above the
+other. The setting applies to photos, the live 3D preview and new recordings. If depth then looks
+inside out, also turn on **Swap left and right**.
+
 ### Main lens focus (Settings → 3D output → Main lens focus)
 
 The two lenses focus very differently. On the Redmi Note 12 Pro:

@@ -14,6 +14,7 @@ import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.util.Size
+import android.view.Surface
 //import android.view.SurfaceTexture
 import android.graphics.SurfaceTexture
 import com.example.duallens3dcamera.camera.LensDiscovery
@@ -58,6 +59,7 @@ object AppSettings {
 
     // 3D output (photos)
     const val KEY_STEREO_CORRECTION = "stereo_correction"     // align + colour match + window
+    const val KEY_SHOOTING_ORIENTATION = "shooting_orientation" // auto | landscape | portrait
     const val KEY_STEREO_CROSS_EYED = "stereo_cross_eyed"     // SBS as R|L instead of L|R
     const val KEY_STEREO_SWAP_EYES = "stereo_swap_eyes"       // flip the default eye assignment
     const val KEY_PREVIEW_3D_MODE = "preview_3d_mode"         // StereoCameraController.Preview3dMode name
@@ -192,6 +194,20 @@ object AppSettings {
 
     fun getStereoCorrectionEnabled(context: Context): Boolean =
         prefs(context).getBoolean(KEY_STEREO_CORRECTION, true)
+
+    /**
+     * Display rotation to use for photos, live 3D preview and video. [assumed] is the device
+     * default (Pixels portrait, others landscape), kept for "auto". Phones whose two lenses sit
+     * side by side when held upright need "portrait" (issue #2).
+     */
+    fun shootingRotation(context: Context, assumed: Int): Int =
+        resolveShootingRotation(prefs(context).getString(KEY_SHOOTING_ORIENTATION, null), assumed)
+
+    internal fun resolveShootingRotation(value: String?, assumed: Int): Int = when (value) {
+        "portrait" -> Surface.ROTATION_0
+        "landscape" -> Surface.ROTATION_90
+        else -> assumed
+    }
 
     fun getStereoCrossEyed(context: Context): Boolean =
         prefs(context).getBoolean(KEY_STEREO_CROSS_EYED, false)
